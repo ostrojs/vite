@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import { AddressInfo } from 'node:net';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import colors from 'picocolors';
 import { loadEnv } from 'vite';
 import type { Plugin, UserConfig, ConfigEnv, ResolvedConfig, PluginOption, Rollup } from 'vite';
 import fullReload, { Config as FullReloadConfig } from 'vite-plugin-full-reload';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export interface OutputConfig {
     /**
