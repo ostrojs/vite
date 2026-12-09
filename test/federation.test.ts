@@ -1,3 +1,4 @@
+import { describe, test, expect } from '@jest/globals';
 import { federation } from '../src/federation.js';
 
 describe('Vite Module Federation plugin for OstroJS', () => {

@@ -219,7 +219,7 @@ export function federation(options: ModuleFederationOptions): Plugin {
 
             // Build manualChunks map or delegate if provided via options.chunks or exposed modules
             const existingOutput = userConfig.build?.rollupOptions?.output;
-            const outputObj = !Array.isArray(existingOutput) && existingOutput ? existingOutput : {};
+            const outputObj: Record<string, any> = !Array.isArray(existingOutput) && existingOutput ? existingOutput : {};
 
             const customChunkFileNames = options.chunks?.chunkFileNames || outputObj.chunkFileNames;
             const customAssetFileNames = options.chunks?.assetFileNames || outputObj.assetFileNames;
@@ -239,7 +239,7 @@ export function federation(options: ModuleFederationOptions): Plugin {
                             ...(customEntryFileNames ? { entryFileNames: customEntryFileNames } : {}),
                             ...(manualChunks ? { manualChunks } : {}),
                             // Ensure remoteEntry.js stays at build root and user chunks follow custom naming
-                            chunkFileNames: (chunkInfo) => {
+                            chunkFileNames: (chunkInfo: any) => {
                                 if (chunkInfo.name === filename.replace(/\.js$/, '')) {
                                     return filename;
                                 }
@@ -251,7 +251,7 @@ export function federation(options: ModuleFederationOptions): Plugin {
                                 }
                                 return 'assets/[name]-[hash].js';
                             }
-                        }
+                        } as any
                     }
                 },
                 resolve: {

@@ -1,3 +1,4 @@
+import { describe, test, expect, jest } from '@jest/globals';
 import ostro, { defaultRefreshPaths } from '../src/index.js';
 import fs from 'node:fs';
 import path from 'node:path';
