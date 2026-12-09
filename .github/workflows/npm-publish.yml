@@ -2,8 +2,9 @@
 name: Node.js Package
 
 on:
-  release:
-    types: [created]
+  push:
+    tags:
+      - 'v*'
 
 jobs:
   test:
@@ -55,4 +56,4 @@ jobs:
         with:
           name: dist-artifact
           path: dist/
-      - run: npm publish --access public --tag alpha --provenance --ignore-scripts
+      - run: npm publish --access public --ignore-scripts
