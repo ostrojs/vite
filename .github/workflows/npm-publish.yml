@@ -56,4 +56,4 @@ jobs:
         with:
           name: dist-artifact
           path: dist/
-      - run: npm publish --access public --tag alpha --provenance --ignore-scripts
+      - run: npm publish --access public --tag latest --provenance --ignore-scripts
