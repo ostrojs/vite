@@ -150,6 +150,11 @@ const RemoteInvoice = React.lazy(async () => {
 
 ---
 
+## Documentation
+
+Full guides and API references live at **[https://ostrojs.com/docs/2.x/vite](https://ostrojs.com/docs/2.x/vite)**.
+To improve or report documentation issues, open a PR on **[ostrojs/docs](https://github.com/ostrojs/docs)**.
+
 ## License
 
 The OstroJS framework and plugins are open-sourced software licensed under the [MIT license](LICENSE).
